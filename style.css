@@ -89,3 +89,7 @@ header .wrap{flex-wrap:wrap;padding-top:10px;gap:6px}.brand{font-size:1.1rem}.he
 .hero .arch{border-bottom:1px solid var(--line);border-radius:999px 999px 28px 28px;margin-bottom:28px}
 @media(min-width:861px){.hero .two>.arch{align-self:center;min-height:0;height:500px;margin-block:0 28px}.hero .two>div:first-child{padding-bottom:24px}}
 @media(min-width:861px){.hero .two>.arch{height:580px;align-self:start;align-items:center;padding-top:0;margin-block:0 32px}.hero .arch .stack{--h:460px}}
+.hero h1{letter-spacing:-.055em}
+.kicker{font-size:1.9rem;letter-spacing:.01em}.ticks{font-weight:500}
+@media(max-width:860px){.kicker{font-size:1.55rem}}
+@media(max-width:520px){.kicker{font-size:1.4rem;gap:6px}.kicker img{width:28px;height:28px}.kicker span{margin-left:2px;white-space:nowrap}}
