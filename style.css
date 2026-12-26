@@ -114,3 +114,4 @@ footer .socials{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0 0}
 footer .map{width:160px;max-width:none;aspect-ratio:1}footer .map iframe{height:100%}footer .cols .map a{padding:4px 10px;font-size:11px}
 footer .map{width:200px;aspect-ratio:auto;overflow:visible;background:none}footer .map iframe{height:160px;border-radius:14px;background:#eee}
 footer .cols .map a{position:static;translate:none;display:block;margin-top:8px;text-align:center;background:none;border:1px solid #ffffff59;padding:6px 10px;font-size:12px}
+footer .map{width:240px}footer .about p{display:block}
