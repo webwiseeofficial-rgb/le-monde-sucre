@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><base href="../"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Dashboard | Le Monde Sucré</title><link rel="icon" href="logo.jpg">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><base href="../"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Dashboard | Le Monde Sucré</title><link rel="icon" href="logo.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#2b1220;--berry:#a8235a;--gold:#c9a45c;--soft:#7d6a73;--line:#ece3e7;--bg:#f7f4f5}
@@ -25,6 +25,21 @@ dialog{border:0;border-radius:18px;padding:28px;width:min(520px,94vw)}dialog::ba
 #msg{position:fixed;bottom:16px;right:16px;max-width:min(420px,90vw);background:var(--ink);color:#fff;padding:13px 18px;border-radius:10px;border-left:3px solid var(--gold);z-index:9;margin:0}#msg:empty{display:none}
 @media(max-width:760px){#app{display:block}aside{position:static;height:auto;gap:14px;padding:16px}nav{flex-direction:row;overflow-x:auto}#logout{margin:0}main{padding:24px 16px}}
 .gout{display:grid;grid-template-columns:48px 1fr auto;gap:8px;align-items:center;margin:8px 0;padding:10px;border:1px solid var(--line);border-radius:12px}.gout img{width:48px;height:48px;object-fit:cover;border-radius:8px}.gout input[type=file]{grid-column:1/-1;width:100%}dialog{max-height:90vh}
+@media(max-width:760px){
+input,select,textarea{font-size:16px;min-width:0;max-width:100%}button{min-height:44px}
+aside{position:sticky;top:0;z-index:5;padding:12px 14px;height:64px}.logo{font-size:15px;gap:8px}.logo img{width:40px;height:40px}
+nav{position:fixed;bottom:0;left:0;right:0;gap:0;background:var(--ink);padding:6px 6px calc(6px + env(safe-area-inset-bottom));overflow:visible}
+nav [data-tab]{flex:1;text-align:center;padding:8px 2px;font-size:13px;border-left:0;border-top:3px solid transparent}nav [aria-current]{border-top-color:var(--gold)}
+nav a,#logout{position:fixed;top:10px;font-size:13px;padding:11px 8px;min-height:44px;border:0}nav a{right:104px}#logout{right:6px}
+main{padding:20px 14px 110px}h2{font-size:23px;margin-bottom:16px}.cards{grid-template-columns:1fr 1fr;gap:10px}.cards div{padding:14px}.cards b{font-size:28px}
+#f-contact{grid-template-columns:1fr;padding:18px}#f-contact button,#f-cat button,#add{width:100%}#f-cat{max-width:none}.bars{gap:2px;padding:12px;height:140px}
+#list,#list tbody,#cat-list,#cat-list tbody{display:block}#list tr:first-child,#cat-list tr:first-child{display:none}
+#list tr,#cat-list tr{display:grid;grid-template-columns:60px 1fr auto;gap:8px 12px;align-items:center;padding:14px;border-bottom:1px solid var(--line)}
+#list td,#cat-list td{display:block;padding:0;border:0}#list td:first-child,#cat-list td:first-child{grid-row:span 2}
+#list td:nth-child(4),#cat-list td:nth-child(3){font-size:12px;text-align:center}#list td:nth-child(4)::before,#cat-list td:nth-child(3)::before{content:"Accueil";display:block}
+#list td:last-child,#cat-list td:last-child{grid-column:1/-1;display:flex;gap:8px;text-align:left!important}#list td:last-child button,#cat-list td:last-child button{flex:1}
+#cat-list input[type=file]{width:100%;font-size:13px;padding:6px}#top td,#top th{padding:10px}
+dialog{width:100%;max-width:100%;height:100dvh;max-height:100dvh;margin:0;border-radius:0;padding:18px}#msg{bottom:84px;left:12px;right:12px;max-width:none}}
 </style></head><body>
 <div id="login" hidden><div><img src="logo.jpg" alt=""><h1>Le Monde Sucré</h1><form id="f-login"><label>E-mail<input name="email" type="email" required></label><label>Mot de passe<input name="password" type="password" required></label><button class="main">Se connecter</button></form></div></div>
 <div id="app" hidden><aside><div class="logo"><img src="logo.jpg" alt="">Le Monde Sucré</div><nav><button data-tab="stats">Statistiques</button><button data-tab="prods">Produits</button><button data-tab="cats">Catégories</button><button data-tab="contact">Contact</button><a href="./" target="_blank">Voir le site</a><button id="logout">Déconnexion</button></nav></aside>
