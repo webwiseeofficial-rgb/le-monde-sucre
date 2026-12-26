@@ -24,9 +24,10 @@ form{display:grid;gap:14px}label{display:grid;gap:5px;font-weight:500}.check{dis
 dialog{border:0;border-radius:18px;padding:28px;width:min(520px,94vw)}dialog::backdrop{background:#2b1220aa}
 #msg{position:fixed;bottom:16px;right:16px;max-width:min(420px,90vw);background:var(--ink);color:#fff;padding:13px 18px;border-radius:10px;border-left:3px solid var(--gold);z-index:9;margin:0}#msg:empty{display:none}
 @media(max-width:760px){#app{display:block}aside{position:static;height:auto;gap:14px;padding:16px}nav{flex-direction:row;overflow-x:auto}#logout{margin:0}main{padding:24px 16px}}
+.gout{display:grid;grid-template-columns:48px 1fr auto;gap:8px;align-items:center;margin:8px 0;padding:10px;border:1px solid var(--line);border-radius:12px}.gout img{width:48px;height:48px;object-fit:cover;border-radius:8px}.gout input[type=file]{grid-column:1/-1;width:100%}dialog{max-height:90vh}
 </style></head><body>
 <div id="login" hidden><div><img src="logo.jpg" alt=""><h1>Le Monde Sucré</h1><form id="f-login"><label>E-mail<input name="email" type="email" required></label><label>Mot de passe<input name="password" type="password" required></label><button class="main">Se connecter</button></form></div></div>
-<div id="app" hidden><aside><div class="logo"><img src="logo.jpg" alt="">Le Monde Sucré</div><nav><button data-tab="stats">Statistiques</button><button data-tab="prods">Produits</button><button data-tab="contact">Contact</button><a href="index.html" target="_blank">Voir le site</a><button id="logout">Déconnexion</button></nav></aside>
+<div id="app" hidden><aside><div class="logo"><img src="logo.jpg" alt="">Le Monde Sucré</div><nav><button data-tab="stats">Statistiques</button><button data-tab="prods">Produits</button><button data-tab="contact">Contact</button><a href="./" target="_blank">Voir le site</a><button id="logout">Déconnexion</button></nav></aside>
 <main>
 <section id="stats"><h2>Statistiques</h2><select id="days"><option value="7">7 derniers jours</option><option value="30" selected>30 derniers jours</option><option value="365">12 derniers mois</option></select><div class="cards" id="totals"></div><h3>Visites par jour</h3><div class="bars panel" id="bars"></div><h3>Produits les plus vus</h3><div class="scroll"><table id="top"></table></div></section>
 <section id="prods" hidden><div class="row"><h2>Produits</h2><button class="main" id="add">Ajouter un produit</button></div><p>« Accueil » affiche le produit sur la page d’accueil (8 au maximum).</p><div class="scroll"><table id="list"></table></div></section>
@@ -35,6 +36,7 @@ dialog{border:0;border-radius:18px;padding:28px;width:min(520px,94vw)}dialog::ba
 </main></div>
 <dialog id="dlg"><form id="f-prod"><h2>Produit</h2>
 <label>Nom<input name="nom" required></label><label>Catégorie<select name="cat"><option>Bonbons<option>Chocolats<option>Biscuits<option>Chips<option>Boissons<option>Fruits secs<option>Café</select></label><label>Prix en DA (0 = sur demande)<input name="prix" type="number" min="0" value="0"></label><label>Description<textarea name="description" rows="3"></textarea></label><label>Photo<input name="file" type="file" accept="image/*"></label>
+<div><b>Goûts (facultatif)</b><div id="gouts"></div><button type="button" id="add-gout">+ Ajouter un goût</button></div>
 <label class="check"><input type="checkbox" name="accueil">Afficher sur l’accueil</label><label class="check"><input type="checkbox" name="stock" checked>En stock</label><label class="check"><input type="checkbox" name="nouveau">Étiquette « Nouveau »</label>
 <div class="row"><button class="main">Enregistrer</button><button type="button" id="cancel">Annuler</button></div></form></dialog>
 <p id="msg" role="status"></p>
