@@ -126,3 +126,6 @@ footer .map{width:240px}footer .about p{display:block}
 .moments img:nth-child(2){width:44%;max-height:160px;rotate:0deg;z-index:1}.moments img:nth-child(3){rotate:9deg}
 .moments p{margin:6px 0 16px}.moments b{border-bottom:2px solid}
 @media(max-width:860px){.moments>div{grid-template-columns:1fr;max-width:380px;margin-inline:auto;gap:16px}}
+.moments span{height:135px}.moments img{width:30%;max-height:88px}.moments img:nth-child(2){width:35%;max-height:116px}
+@media(max-width:860px){.moments>div{display:flex;max-width:none;margin-inline:-16px;padding:0 16px 8px;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;scrollbar-width:none}
+.moments a{flex:0 0 78%;max-width:320px;scroll-snap-align:start}}
