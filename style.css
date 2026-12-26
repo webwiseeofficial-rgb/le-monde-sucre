@@ -86,3 +86,5 @@ header .wrap{flex-wrap:wrap;padding-top:10px;gap:6px}.brand{font-size:1.1rem}.he
 @media(max-width:860px){.hero .two>div:first-child{padding-bottom:0}.kicker{font-size:1.35rem}.arch{height:430px}.arch .stack{--h:320px}}
 @media(min-width:861px){.hero .wrap{padding-block:16px 0}.arch{height:540px;align-items:flex-start;padding-top:28px}.arch .stack{--h:420px}}
 @media(min-width:861px){.hero .two>.arch{align-self:stretch;height:auto;min-height:540px}}
+.hero .arch{border-bottom:1px solid var(--line);border-radius:999px 999px 28px 28px;margin-bottom:28px}
+@media(min-width:861px){.hero .two>.arch{align-self:center;min-height:0;height:500px;margin-block:0 28px}.hero .two>div:first-child{padding-bottom:24px}}
