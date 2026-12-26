@@ -94,3 +94,5 @@ header .wrap{flex-wrap:wrap;padding-top:10px;gap:6px}.brand{font-size:1.1rem}.he
 @media(max-width:860px){.kicker{font-size:1.55rem}}
 @media(max-width:520px){.kicker{font-size:1.4rem;gap:6px}.kicker img{width:28px;height:28px}.kicker span{margin-left:2px;white-space:nowrap}}
 @media(max-width:860px){.hero .wrap{padding-top:18px}}
+@media(max-width:520px){.hero .row{gap:10px}.hero .row .btn{flex:1 1 auto;white-space:nowrap;padding:13px 10px;font-size:14px}}
+@media(max-width:359px){.kicker{font-size:1.15rem}.kicker img{display:none}}
