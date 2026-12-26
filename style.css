@@ -295,3 +295,7 @@ dialog::backdrop{background:#3f0f2480}
 .card .buy{flex-direction:row;gap:5px}.card .qty{height:36px;justify-content:center}.card .qty button{width:22px;font-size:16px}.card .qty output{min-width:18px;font-size:13px}
 .card .buy .btn{flex:1;min-width:0;padding:6px 2px;font-size:12px}.buy .long{display:none}}
 @media(max-width:359px){.card .buy{flex-direction:column}.card .qty{align-self:center}.card .buy .btn{flex:none}}
+
+/* Photos produits sur fond blanc */
+.card .shot img{padding:14px;filter:none}.photo img{padding:6%;filter:none}#lines .thumb{padding:4px}
+@media(max-width:860px){.card .shot img{padding:7px}}
