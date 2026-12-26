@@ -3,7 +3,7 @@ let WA = 'https://wa.me/213669209210';
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const price = p => p.prix ? p.prix + ' DA' : 'Prix sur demande';
 const clamp = n => Math.min(99, Math.max(1, Math.round(n) || 1));
-const link = p => 'produit.html?id=' + encodeURIComponent(p.id);
+const link = p => 'produit?id=' + encodeURIComponent(p.id);
 const waLink = text => WA + '?text=' + encodeURIComponent(text);
 const TRASH = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
 
@@ -24,7 +24,7 @@ function renderCart() {
   $('#count').textContent = count;
   $('#cart-count').textContent = count ? `${count} article${count > 1 ? 's' : ''}` : '';
   $('#lines').innerHTML = items.map(p => `<li><a class="thumb" href="${link(p)}"><img src="${esc(p.image)}" alt=""></a><div><b>${esc(p.nom)}</b><small>${price(p)}</small>${stepper(cart[p.id], `data-line="${esc(p.id)}"`)}</div><button type="button" class="del" data-del="${esc(p.id)}" aria-label="Supprimer ${esc(p.nom)}">${TRASH}</button></li>`).join('')
-    || '<li class="empty"><img src="images/cut-bonbons.png" alt=""><p>Votre panier est vide.</p><a class="btn" href="boutique.html">Voir les produits</a></li>';
+    || '<li class="empty"><img src="images/cut-bonbons.png" alt=""><p>Votre panier est vide.</p><a class="btn" href="boutique">Voir les produits</a></li>';
   const total = items.reduce((n, p) => n + (p.prix || 0) * cart[p.id], 0);
   const unpriced = items.some(p => !p.prix);
   $('#cart-foot').hidden = !items.length;
@@ -37,14 +37,14 @@ function renderProduct(box) {
   const id = new URLSearchParams(location.search).get('id');
   const p = id ? PRODUCTS.find(x => x.id === id) : PRODUCTS[0];
   if (!p) {
-    box.innerHTML = '<div class="missing"><h1>Produit introuvable</h1><a class="btn" href="boutique.html">Voir les produits</a></div>';
+    box.innerHTML = '<div class="missing"><h1>Produit introuvable</h1><a class="btn" href="boutique">Voir les produits</a></div>';
     return;
   }
   document.title = p.nom + ' | Le Monde Sucré';
-  box.innerHTML = `<div class="crumbs"><a href="index.html">Accueil</a><span>/</span><a href="boutique.html">Produits</a><span>/</span><b>${esc(p.nom)}</b></div>
+  box.innerHTML = `<div class="crumbs"><a href="./">Accueil</a><span>/</span><a href="boutique">Produits</a><span>/</span><b>${esc(p.nom)}</b></div>
   <div class="photo"><div><img src="${esc(p.image)}" alt="${esc(p.nom)}"></div></div>
   <div class="detail">
-    <a class="cat" href="boutique.html#${encodeURIComponent(p.cat)}">${esc(p.cat)}</a>
+    <a class="cat" href="boutique#${encodeURIComponent(p.cat)}">${esc(p.cat)}</a>
     <h1>${esc(p.nom)}</h1>
     <p class="price">${price(p)}</p>
     ${stock(p)}
