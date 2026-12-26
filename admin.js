@@ -1,6 +1,11 @@
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-const say = t => { $('#msg').textContent = t; setTimeout(() => $('#msg').textContent = '', 5000); };
+let timer;
+const say = t => {
+  const d = $('#dlg');
+  (d.open ? d : document.body).append($('#msg')); // sinon le message est caché derrière la fenêtre
+  $('#msg').textContent = t; clearTimeout(timer); timer = setTimeout(() => $('#msg').textContent = '', 15000);
+};
 const ok = ({ data, error }) => { if (error) { say('Erreur : ' + error.message); throw error; } return data; };
 let db, products = [], editing = null;
 
@@ -76,7 +81,7 @@ else {
     if ('del' in e.target.dataset && e.target.dataset.sure) { ok(await db.from('products').delete().eq('id', id)); say('Supprimé'); loadList(); }
     else if ('del' in e.target.dataset) { e.target.dataset.sure = 1; e.target.textContent = 'Confirmer ?'; }
   };
-  $('#f-prod').onsubmit = async e => {
+  const saveProduct = async e => {
     e.preventDefault();
     const f = e.target.elements, file = f.file.files[0];
     const row = { nom: f.nom.value.trim(), cat: f.cat.value, prix: +f.prix.value || 0, description: f.description.value.trim(), accueil: f.accueil.checked, stock: f.stock.checked, nouveau: f.nouveau.checked };
@@ -94,6 +99,14 @@ else {
     } else if (!editing) return say('Ajoutez une photo.');
     ok(await (editing ? db.from('products').update(row).eq('id', editing.id) : db.from('products').insert(row)));
     $('#dlg').close(); say('Enregistré'); loadList();
+  };
+  $('#f-prod').onsubmit = async e => {
+    e.preventDefault();
+    const b = e.target.querySelector('.main');
+    b.disabled = true; say('Enregistrement…');
+    try { await saveProduct(e); }
+    catch (err) { say('Erreur : ' + err.message); }
+    finally { b.disabled = false; }
   };
   $('#f-contact').onsubmit = async e => {
     e.preventDefault();
