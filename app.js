@@ -26,7 +26,7 @@ const bar = $('#filters');
 if (bar) {
   const show = () => {
     const c = decodeURIComponent(location.hash.slice(1)) || 'Tout';
-    bar.innerHTML = ['Tout', 'Bonbons', 'Chocolats', 'Biscuits', 'Chips', 'Boissons'].map(x => `<a class="btn${x === c ? '' : ' ghost'}" href="#${x}">${x}</a>`).join('');
+    bar.innerHTML = ['Tout', 'Bonbons', 'Chocolats', 'Biscuits', 'Chips', 'Boissons', 'Fruits secs', 'Café'].map(x => `<a class="btn${x === c ? '' : ' ghost'}" href="#${x}">${x}</a>`).join('');
     $('.grid').innerHTML = PRODUCTS.filter(p => c === 'Tout' || p.cat === c).map(card).join('') || '<p>Bientôt disponible.</p>';
   };
   addEventListener('hashchange', show); show();

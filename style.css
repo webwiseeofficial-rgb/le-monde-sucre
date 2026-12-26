@@ -116,3 +116,5 @@ footer .map{width:200px;aspect-ratio:auto;overflow:visible;background:none}foote
 footer .cols .map a{position:static;translate:none;display:block;margin-top:8px;text-align:center;background:none;border:1px solid #ffffff59;padding:6px 10px;font-size:12px}
 footer .map{width:240px}footer .about p{display:block}
 @media(max-width:860px){.legal{padding-bottom:16px}}@media(max-width:359px){.legal{padding-right:70px}}
+@media(min-width:861px){.cats{grid-template-columns:repeat(7,1fr);gap:18px}}
+@media(max-width:860px){.cats{gap:14px 10px}.cats a{width:calc((100% - 30px)/4);font-size:13px}}
