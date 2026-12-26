@@ -159,3 +159,7 @@ footer .map{width:240px}footer .about p{display:block}
 section.wrap:has(>.grid[data-limit="8"]),section.wrap:has(>#filters){border-image:linear-gradient(160deg,#fdf0f4,#fff8fa 55%,#fde8ee) fill 0//0 100vw;clip-path:inset(0 -100vw)}
 .card{border-color:#fff;box-shadow:0 14px 30px -20px #3f0f2459}
 #filters .btn.ghost{background:#fff}
+
+/* Barre du haut */
+.topbar{background:#000}.top-links{display:flex;gap:28px}
+@media(max-width:860px){.top-mail{display:none}}
