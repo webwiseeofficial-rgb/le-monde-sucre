@@ -1,0 +1,8 @@
+INSTALLATION DU DASHBOARD
+1. Créez un projet sur supabase.com.
+2. SQL Editor : collez tout le contenu de supabase.sql, puis Run.
+3. Authentication > Users > Add user : votre e-mail et un mot de passe (cochez Auto Confirm).
+4. SQL Editor, avec votre e-mail :
+   insert into admins select id from auth.users where email = 'VOTRE_EMAIL';
+5. Project Settings > API : copiez l'URL et la clé anon/publishable dans config.js.
+6. Mettez le site en ligne, puis ouvrez votre-site/admin

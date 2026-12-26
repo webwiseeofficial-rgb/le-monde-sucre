@@ -1,0 +1,82 @@
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const say = t => { $('#msg').textContent = t; setTimeout(() => $('#msg').textContent = '', 5000); };
+const ok = ({ data, error }) => { if (error) { say('Erreur : ' + error.message); throw error; } return data; };
+let db, products = [], editing = null;
+
+async function loadStats() {
+  const s = ok(await db.rpc('stats', { jours: +$('#days').value }));
+  $('#totals').innerHTML = [['visite', 'Pages vues'], ['produit', 'Fiches produit'], ['panier', 'Ajouts au panier'], ['whatsapp', 'Clics WhatsApp']]
+    .map(([k, l]) => `<div>${l}<b>${s.totaux[k] || 0}</b></div>`).join('');
+  const max = Math.max(1, ...s.jours.map(d => d.n));
+  $('#bars').innerHTML = s.jours.map(d => `<i style="height:${d.n / max * 100}%" title="${d.jour} : ${d.n}"></i>`).join('') || 'Aucune visite pour le moment.';
+  $('#top').innerHTML = '<tr><th>Produit</th><th>Vues</th><th>Paniers</th></tr>' + s.top.map(p => `<tr><td>${esc(p.nom)}</td><td>${p.vues}</td><td>${p.paniers}</td></tr>`).join('');
+}
+async function loadList() {
+  products = ok(await db.from('products').select('*').order('created_at').order('id'));
+  $('#list').innerHTML = '<tr><th></th><th>Nom</th><th>Prix</th><th>Accueil</th><th></th></tr>' + products.map(p =>
+    `<tr data-id="${esc(p.id)}"><td><img src="${esc(p.image)}" alt=""></td><td>${esc(p.nom)}<br><small>${esc(p.cat)}${p.stock ? '' : ', rupture'}</small></td><td>${p.prix || 'Sur demande'}</td><td><input type="checkbox" data-home aria-label="Accueil" ${p.accueil ? 'checked' : ''}></td><td><button data-edit>Modifier</button> <button data-del>Supprimer</button></td></tr>`).join('');
+}
+async function loadContact() {
+  const c = ok(await db.from('contacts').select('*').eq('id', 1).single());
+  for (const el of $('#f-contact').elements) if (el.name) el.value = c[el.name] || '';
+}
+function openProduct(p) {
+  editing = p;
+  const f = $('#f-prod'); f.reset();
+  if (p) for (const el of f.elements) {
+    if (el.type === 'checkbox') el.checked = p[el.name];
+    else if (el.name && el.type !== 'file') el.value = p[el.name] ?? '';
+  }
+  $('#dlg').showModal();
+}
+async function show(session) {
+  $('#login').hidden = !!session; $('#app').hidden = !session;
+  if (!session) return;
+  if (!ok(await db.rpc('is_admin'))) { await db.auth.signOut(); say('Ce compte n’est pas administrateur.'); return show(null); }
+  tab('stats'); loadList(); loadContact();
+}
+function tab(id) {
+  document.querySelectorAll('section').forEach(s => s.hidden = s.id !== id);
+  document.querySelectorAll('[data-tab]').forEach(b => b.toggleAttribute('aria-current', b.dataset.tab === id));
+  if (id === 'stats') loadStats();
+}
+
+if (!SB_URL) say('Remplissez d’abord config.js (voir LISEZMOI.txt).');
+else {
+  db = supabase.createClient(SB_URL, SB_KEY);
+  db.auth.getSession().then(r => show(r.data.session));
+  $('#f-login').onsubmit = async e => {
+    e.preventDefault();
+    show(ok(await db.auth.signInWithPassword(Object.fromEntries(new FormData(e.target)))).session);
+  };
+  $('#logout').onclick = async () => { await db.auth.signOut(); show(null); };
+  document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => tab(b.dataset.tab));
+  $('#days').onchange = loadStats;
+  $('#add').onclick = () => openProduct(null);
+  $('#cancel').onclick = () => $('#dlg').close();
+  $('#list').onclick = async e => {
+    const id = e.target.closest('tr')?.dataset.id, p = products.find(x => x.id === id);
+    if (!p) return;
+    if ('edit' in e.target.dataset) openProduct(p);
+    if ('home' in e.target.dataset) { ok(await db.from('products').update({ accueil: e.target.checked }).eq('id', id)); say('Enregistré'); loadList(); }
+    if ('del' in e.target.dataset && e.target.dataset.sure) { ok(await db.from('products').delete().eq('id', id)); say('Supprimé'); loadList(); }
+    else if ('del' in e.target.dataset) { e.target.dataset.sure = 1; e.target.textContent = 'Confirmer ?'; }
+  };
+  $('#f-prod').onsubmit = async e => {
+    e.preventDefault();
+    const f = e.target.elements, file = f.file.files[0];
+    const row = { nom: f.nom.value.trim(), cat: f.cat.value, prix: +f.prix.value || 0, description: f.description.value.trim(), accueil: f.accueil.checked, stock: f.stock.checked, nouveau: f.nouveau.checked };
+    if (file) {
+      const path = crypto.randomUUID() + '.' + file.name.split('.').pop().toLowerCase();
+      ok(await db.storage.from('produits').upload(path, file));
+      row.image = db.storage.from('produits').getPublicUrl(path).data.publicUrl;
+    } else if (!editing) return say('Ajoutez une photo.');
+    ok(await (editing ? db.from('products').update(row).eq('id', editing.id) : db.from('products').insert(row)));
+    $('#dlg').close(); say('Enregistré'); loadList();
+  };
+  $('#f-contact').onsubmit = async e => {
+    e.preventDefault();
+    ok(await db.from('contacts').update(Object.fromEntries(new FormData(e.target))).eq('id', 1)); say('Contact enregistré');
+  };
+}

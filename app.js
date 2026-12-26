@@ -1,5 +1,5 @@
 const $ = s => document.querySelector(s);
-const WA = 'https://wa.me/213669209210';
+let WA = 'https://wa.me/213669209210';
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const price = p => p.prix ? p.prix + ' DA' : 'Prix sur demande';
 const clamp = n => Math.min(99, Math.max(1, Math.round(n) || 1));
@@ -61,7 +61,7 @@ function start() {
   const current = box && renderProduct(box);
 
   document.querySelectorAll('.grid[data-limit]').forEach(g => {
-    g.innerHTML = PRODUCTS.filter(p => p !== current).slice(0, +g.dataset.limit).map(card).join('') + (g.dataset.limit === '8' ? more : '');
+    g.innerHTML = PRODUCTS.filter(p => p !== current && (g.dataset.limit !== '8' || p.accueil !== false)).slice(0, +g.dataset.limit).map(card).join('') + (g.dataset.limit === '8' ? more : '');
   });
 
   const bar = $('#filters');
@@ -104,6 +104,7 @@ document.addEventListener('click', e => {
     cart[t.dataset.add] = Math.min(99, (cart[t.dataset.add] || 0) + +out.textContent);
     renderCart();
     $('#cart').showModal();
+    track('panier', t.dataset.add);
   }
   if (t.dataset.del) { delete cart[t.dataset.del]; renderCart(); }
 });
@@ -112,4 +113,16 @@ $('#open').onclick = () => $('#cart').showModal();
 $('#cart').addEventListener('click', e => { if (e.target === $('#cart')) $('#cart').close(); });
 $('#burger').onclick = () => $('#burger').setAttribute('aria-expanded', $('header nav').classList.toggle('show'));
 
-loadProducts().then(list => { PRODUCTS = list; start(); });
+document.addEventListener('click', e => { if (e.target.closest('a[href*="wa.me/"]')) track('whatsapp'); });
+
+const contacts = SB_URL ? sbGet('contacts?id=eq.1').then(r => r[0]).catch(() => null) : null;
+Promise.all([loadProducts(), contacts]).then(([list, c]) => {
+  PRODUCTS = list;
+  if (c) WA = 'https://wa.me/' + c.whatsapp;
+  start();
+  if (c) applyContacts(c);
+  track('visite');
+  const box = $('#product');
+  const id = new URLSearchParams(location.search).get('id');
+  if (box && id) track('produit', id);
+});
