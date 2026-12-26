@@ -62,6 +62,6 @@ header .wrap{flex-wrap:wrap;padding-top:10px;gap:6px}nav{order:3;width:100%;just
 .stack{position:relative;height:var(--h,460px);width:100%;max-width:540px;justify-self:center}
 .stack::before{content:"";position:absolute;width:calc(var(--h,460px) * .84);aspect-ratio:1;border-radius:50%;background:#f8c3d2;left:50%;top:50%;translate:-50% -50%}
 .stack img{position:absolute}
-.h-boissons{height:92%;left:50%;top:0;translate:-50% 0}
+.h-boissons{height:72%;left:50%;top:8%;translate:-50% 0;rotate:14deg}
 .h-chocolats{width:45%;left:0;bottom:0}
 .h-biscuits{width:43%;right:0;bottom:2%}
