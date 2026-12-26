@@ -1,21 +1,34 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><base href="../"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Dashboard | Le Monde Sucré</title><link rel="icon" href="logo.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;font:15px 'DM Sans',sans-serif;background:#fbf6f7;color:#35202a}
-main,header{max-width:960px;margin:auto;padding:16px}h1,h2{font-family:'Playfair Display',serif;margin:8px 0 16px}
-header,nav,.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}header h1{margin:0 auto 0 0;font-size:22px}
-button,input,select,textarea{font:inherit;padding:9px 12px;border:1px solid #dcc5cd;border-radius:8px;background:#fff;color:inherit}
-button{cursor:pointer}.main,[aria-current]{background:#a8235a;border-color:#a8235a;color:#fff}
-form{display:grid;gap:12px;max-width:460px}label{display:grid;gap:4px;font-weight:500}.check{display:flex;gap:8px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.cards div{background:#fff;padding:16px;border-radius:12px}.cards b{display:block;font-size:30px}
-.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;background:#fff;margin:12px 0}td,th{padding:8px;border-bottom:1px solid #eee0e4;text-align:left}td img{width:48px;height:48px;object-fit:cover;border-radius:6px}
-.bars{display:flex;align-items:flex-end;gap:3px;height:120px;margin:16px 0}.bars i{flex:1;max-width:28px;background:#a8235a;min-height:2px}
-dialog{border:0;border-radius:14px;padding:20px;width:min(500px,94vw)}#msg{position:fixed;bottom:12px;left:12px;background:#35202a;color:#fff;padding:10px 14px;border-radius:8px;z-index:9}#msg:empty{display:none}
+:root{--ink:#2b1220;--berry:#a8235a;--gold:#c9a45c;--soft:#7d6a73;--line:#ece3e7;--bg:#f7f4f5}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;font:15px/1.5 'DM Sans',sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2{font-family:'Playfair Display',serif;line-height:1.2;margin:0}h2{font-size:28px;margin-bottom:24px}h3{margin:32px 0 12px;font-size:16px}
+button,input,select,textarea{font:inherit;color:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+button{cursor:pointer;font-weight:500}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.main{background:var(--berry);border-color:var(--berry);color:#fff}
+#login{min-height:100vh;display:grid;place-content:center;justify-items:center;padding:20px;background:radial-gradient(circle at top,#551a39,var(--ink) 70%)}
+#login>div{width:min(380px,90vw);background:#fff;border-radius:20px;padding:36px;text-align:center}#login img{width:72px;height:72px;border-radius:50%;object-fit:cover}#login h1{font-size:26px;margin:12px 0 24px}#login label{text-align:left}
+#app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+aside{background:var(--ink);color:#fff;padding:28px 16px;display:flex;flex-direction:column;gap:28px;position:sticky;top:0;height:100vh}
+.logo{display:flex;align-items:center;gap:12px;font:700 18px 'Playfair Display',serif}.logo img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+nav{display:flex;flex-direction:column;gap:6px;flex:1}nav button,nav a{background:none;border:0;border-left:3px solid transparent;color:#d9c8d1;text-align:left;padding:12px 16px;border-radius:8px;text-decoration:none}
+nav [aria-current]{background:#ffffff14;border-left-color:var(--gold);color:#fff}#logout{margin-top:auto}
+main{width:100%;max-width:1040px;margin:0 auto;padding:44px 32px}
+form{display:grid;gap:14px}label{display:grid;gap:5px;font-weight:500}.check{display:flex;gap:10px;align-items:center}input[type=checkbox]{width:18px;height:18px;accent-color:var(--berry)}
+#f-contact,.panel,.scroll{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px #2b12200a}
+#f-contact{padding:28px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}#f-contact button{grid-column:1/-1;justify-self:start}
+.row{display:flex;justify-content:space-between;align-items:start;gap:12px;flex-wrap:wrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-top:16px}.cards div{background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);padding:20px;border-radius:14px;color:var(--soft)}.cards b{display:block;font:700 36px 'Playfair Display',serif;color:var(--ink)}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}th{color:var(--soft);font-weight:500;font-size:13px}td,th{padding:13px 18px;border-bottom:1px solid var(--line);text-align:left}tr:last-child td{border:0}td img{width:52px;height:52px;object-fit:cover;border-radius:10px;display:block}td button{padding:7px 12px;font-size:14px}small{color:var(--soft)}
+.bars{display:flex;align-items:flex-end;justify-content:center;gap:4px;height:180px;padding:20px}.bars i{flex:1;max-width:30px;background:var(--berry);border-radius:5px 5px 0 0;min-height:3px}
+dialog{border:0;border-radius:18px;padding:28px;width:min(520px,94vw)}dialog::backdrop{background:#2b1220aa}
+#msg{position:fixed;bottom:16px;right:16px;max-width:min(420px,90vw);background:var(--ink);color:#fff;padding:13px 18px;border-radius:10px;border-left:3px solid var(--gold);z-index:9;margin:0}#msg:empty{display:none}
+@media(max-width:760px){#app{display:block}aside{position:static;height:auto;gap:14px;padding:16px}nav{flex-direction:row;overflow-x:auto}#logout{margin:0}main{padding:24px 16px}}
 </style></head><body>
-<main id="login" hidden><h1>Connexion</h1><form id="f-login"><label>E-mail<input name="email" type="email" required></label><label>Mot de passe<input name="password" type="password" required></label><button class="main">Se connecter</button></form></main>
-<div id="app" hidden><header><h1>Le Monde Sucré</h1><nav><button data-tab="stats">Statistiques</button><button data-tab="prods">Produits</button><button data-tab="contact">Contact</button><button id="logout">Déconnexion</button></nav></header>
+<div id="login" hidden><div><img src="logo.jpg" alt=""><h1>Le Monde Sucré</h1><form id="f-login"><label>E-mail<input name="email" type="email" required></label><label>Mot de passe<input name="password" type="password" required></label><button class="main">Se connecter</button></form></div></div>
+<div id="app" hidden><aside><div class="logo"><img src="logo.jpg" alt="">Le Monde Sucré</div><nav><button data-tab="stats">Statistiques</button><button data-tab="prods">Produits</button><button data-tab="contact">Contact</button><a href="index.html" target="_blank">Voir le site</a><button id="logout">Déconnexion</button></nav></aside>
 <main>
-<section id="stats"><h2>Statistiques</h2><select id="days"><option value="7">7 derniers jours</option><option value="30" selected>30 derniers jours</option><option value="365">12 derniers mois</option></select><div class="cards" id="totals" style="margin-top:12px"></div><h2>Visites par jour</h2><div class="bars" id="bars"></div><h2>Produits les plus vus</h2><div class="scroll"><table id="top"></table></div></section>
+<section id="stats"><h2>Statistiques</h2><select id="days"><option value="7">7 derniers jours</option><option value="30" selected>30 derniers jours</option><option value="365">12 derniers mois</option></select><div class="cards" id="totals"></div><h3>Visites par jour</h3><div class="bars panel" id="bars"></div><h3>Produits les plus vus</h3><div class="scroll"><table id="top"></table></div></section>
 <section id="prods" hidden><div class="row"><h2>Produits</h2><button class="main" id="add">Ajouter un produit</button></div><p>« Accueil » affiche le produit sur la page d’accueil (8 au maximum).</p><div class="scroll"><table id="list"></table></div></section>
 <section id="contact" hidden><h2>Informations de contact</h2><form id="f-contact">
 <label>Téléphone<input name="telephone" required></label><label>WhatsApp (format 213XXXXXXXXX)<input name="whatsapp" pattern="[0-9]{8,15}" required></label><label>E-mail<input name="email" type="email" required></label><label>Instagram (nom du compte)<input name="instagram"></label><label>TikTok (sans @)<input name="tiktok"></label><label>Snapchat<input name="snapchat"></label><label>Lien Google Maps<input name="maps" type="url"></label><button class="main">Enregistrer</button></form></section>
