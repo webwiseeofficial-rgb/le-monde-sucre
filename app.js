@@ -11,7 +11,8 @@ function render() {
   $('#send').href = 'https://wa.me/213669209210?text=' + encodeURIComponent('Bonjour, je souhaite commander :\n' + items.map(p => `- ${cart[p.id]} x ${p.nom}`).join('\n'));
   try { localStorage.setItem('cart', JSON.stringify(cart)); } catch {}
 }
-const card = p => `<article class="card"><a href="produit.html?id=${p.id}"><img src="${p.image}" alt="${p.nom}"></a><div><h3><a href="produit.html?id=${p.id}">${p.nom}</a></h3><small>${price(p)}</small><button class="btn" data-add="${p.id}">Ajouter</button></div></article>`;
+const card = p => `<article class="card c-${p.id}"><a class="shot" href="produit.html?id=${p.id}"><img src="${p.image}" alt="${p.nom}"></a><div><h3><a href="produit.html?id=${p.id}">${p.nom}</a></h3><small>${price(p)}</small><button class="btn" data-add="${p.id}">Ajouter au panier</button></div></article>`;
+const more = '<a class="card more" href="https://wa.me/213669209210"><img src="images/cut-bonbons.png" alt=""><h3>Une autre envie ?</h3><p>Dites-nous ce que vous cherchez.</p><span>Écrire sur WhatsApp</span></a>';
 
 const current = PRODUCTS.find(p => p.id === new URLSearchParams(location.search).get('id')) || PRODUCTS[0];
 const box = $('#product');
@@ -20,7 +21,7 @@ if (box) {
   box.innerHTML = `<img src="${current.image}" alt="${current.nom}"><div><h1>${current.nom}</h1><p>${current.cat} · ${price(current)}</p><ul class="checks"><li>Commande envoyée par WhatsApp</li><li>Disponibilité confirmée avant toute commande</li></ul><div class="options">${[1, 3, 6].map(q => `<label><input type="radio" name="q" value="${q}"${q === 1 ? ' checked' : ''}> ${q === 1 ? '1 unité' : 'Lot de ' + q}</label>`).join('')}</div><button class="btn" id="addq">Ajouter au panier</button></div>`;
 }
 document.querySelectorAll('.grid').forEach(g => {
-  g.innerHTML = PRODUCTS.filter(p => !box || p !== current).slice(0, +g.dataset.limit || undefined).map(card).join('');
+  g.innerHTML = PRODUCTS.filter(p => !box || p !== current).slice(0, +g.dataset.limit || undefined).map(card).join('') + (g.dataset.limit === '8' ? more : '');
 });
 const bar = $('#filters');
 if (bar) {
