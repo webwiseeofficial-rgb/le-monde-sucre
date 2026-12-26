@@ -1,0 +1,10 @@
+alter table categories add column if not exists image text;
+alter table categories add column if not exists accueil boolean not null default false;
+grant update on categories to authenticated;
+update categories set image='images/cat-bonbons.jpg', accueil=true where nom='Bonbons';
+update categories set image='images/cat-chocolats.jpg', accueil=true where nom='Chocolats';
+update categories set image='images/cat-biscuits.jpg', accueil=true where nom='Biscuits';
+update categories set image='images/cat-chips.jpg', accueil=true where nom='Chips';
+update categories set image='images/cat-boissons.jpg', accueil=true where nom='Boissons';
+update categories set image='images/cat-fruits-secs.jpg', accueil=true where nom='Fruits secs';
+update categories set image='images/cat-cafe.jpg', accueil=true where nom='Café';

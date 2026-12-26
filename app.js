@@ -138,9 +138,13 @@ $('#burger').onclick = () => $('#burger').setAttribute('aria-expanded', $('heade
 document.addEventListener('click', e => { if (e.target.closest('a[href*="wa.me/"]')) track('whatsapp'); });
 
 const contacts = SB_URL ? sbGet('contacts?id=eq.1').then(r => r[0]).catch(() => null) : null;
-const cats = SB_URL ? sbGet('categories?select=nom&order=id').then(r => r.map(x => x.nom)).catch(() => null) : null;
+const cats = SB_URL ? sbGet('categories?select=nom,image,accueil&order=id').catch(() => null) : null;
 Promise.all([loadProducts(), contacts, cats]).then(([list, c, k]) => {
-  if (k) CATS = k;
+  if (k) {
+    CATS = k.map(x => x.nom);
+    const home = $('.cats');
+    if (home) home.innerHTML = k.filter(x => x.accueil).map(x => `<a href="boutique#${encodeURIComponent(x.nom)}"><i><img src="${esc(x.image || 'logo.jpg')}" alt=""></i><span>${esc(x.nom)}</span></a>`).join('');
+  }
   PRODUCTS = list;
   if (c) WA = 'https://wa.me/' + c.whatsapp;
   start();

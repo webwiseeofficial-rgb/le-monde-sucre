@@ -25,7 +25,7 @@ async function loadList() {
 async function loadCats() {
   const list = ok(await db.from('categories').select('*').order('id'));
   $('#f-prod').elements.cat.innerHTML = list.map(c => `<option>${esc(c.nom)}</option>`).join('');
-  $('#cat-list').innerHTML = list.map(c => `<tr><td>${esc(c.nom)}</td><td style="text-align:right"><button data-id="${c.id}" data-nom="${esc(c.nom)}">Supprimer</button></td></tr>`).join('');
+  $('#cat-list').innerHTML = '<tr><th>Photo</th><th>Nom</th><th>Accueil</th><th></th></tr>' + list.map(c => `<tr><td><img src="${esc(c.image || 'logo.jpg')}" alt=""></td><td>${esc(c.nom)}<br><label><small>Changer la photo</small><input type="file" accept="image/*" data-photo="${c.id}"></label></td><td><input type="checkbox" data-home="${c.id}" aria-label="Accueil" ${c.accueil ? 'checked' : ''}></td><td><button data-id="${c.id}" data-nom="${esc(c.nom)}">Supprimer</button></td></tr>`).join('');
 }
 async function loadContact() {
   const c = ok(await db.from('contacts').select('*').eq('id', 1).single());
@@ -117,13 +117,20 @@ else {
     e.preventDefault();
     const nom = e.target.elements.nom.value.trim();
     if (!nom || nom === 'Tout') return say('Choisissez un autre nom.');
-    ok(await db.from('categories').insert({ nom })); e.target.reset(); say('Catégorie ajoutée'); loadCats();
+    const image = await upload(e.target.elements.file.files[0]);
+    ok(await db.from('categories').insert({ nom, image, accueil: e.target.elements.accueil.checked })); e.target.reset(); say('Catégorie ajoutée'); loadCats();
   };
   $('#cat-list').onclick = async e => {
     const { id, nom } = e.target.dataset;
     if (!id) return;
     if (products.some(p => p.cat === nom)) return say('Des produits utilisent cette catégorie : changez-les d’abord.');
     ok(await db.from('categories').delete().eq('id', id)); say('Catégorie supprimée'); loadCats();
+  };
+  $('#cat-list').onchange = async e => {
+    const t = e.target, { photo, home } = t.dataset;
+    if (photo && !t.files[0]) return;
+    const change = photo ? { image: await upload(t.files[0]) } : { accueil: t.checked };
+    ok(await db.from('categories').update(change).eq('id', photo || home)); say('Enregistré'); loadCats();
   };
   $('#f-contact').onsubmit = async e => {
     e.preventDefault();

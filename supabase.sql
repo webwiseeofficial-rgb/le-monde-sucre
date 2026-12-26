@@ -72,3 +72,14 @@ create policy gerer on categories for all using (is_admin()) with check (is_admi
 grant select on categories to anon, authenticated;
 grant insert, delete on categories to authenticated;
 insert into categories (nom) values ('Bonbons'),('Chocolats'),('Biscuits'),('Chips'),('Boissons'),('Fruits secs'),('Café');
+
+alter table categories add column if not exists image text;
+alter table categories add column if not exists accueil boolean not null default false;
+grant update on categories to authenticated;
+update categories set image='images/cat-bonbons.jpg', accueil=true where nom='Bonbons';
+update categories set image='images/cat-chocolats.jpg', accueil=true where nom='Chocolats';
+update categories set image='images/cat-biscuits.jpg', accueil=true where nom='Biscuits';
+update categories set image='images/cat-chips.jpg', accueil=true where nom='Chips';
+update categories set image='images/cat-boissons.jpg', accueil=true where nom='Boissons';
+update categories set image='images/cat-fruits-secs.jpg', accueil=true where nom='Fruits secs';
+update categories set image='images/cat-cafe.jpg', accueil=true where nom='Café';
