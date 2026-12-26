@@ -111,3 +111,4 @@ footer .cols a.flogo{margin-bottom:12px;font-size:1.15rem}.flogo img{width:42px;
 footer .socials{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0 0}
 .legal{margin-top:28px;padding-block:16px;font-size:12px}
 @media(max-width:860px){footer{padding-top:32px}footer .cols{gap:24px 20px}footer .about p{display:none}.map iframe{height:90px}footer .cols a{padding-block:3px}footer h4{margin-bottom:8px}.legal{margin-top:20px;padding-bottom:76px}}
+footer .map{width:160px;max-width:none;aspect-ratio:1}footer .map iframe{height:100%}footer .cols .map a{padding:4px 10px;font-size:11px}
