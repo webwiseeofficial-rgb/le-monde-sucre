@@ -126,34 +126,20 @@ footer .map{width:240px}footer .about p{display:block}
 @media(max-width:860px){.moments>div{display:flex;max-width:none;margin-inline:-16px;padding:0 16px 8px;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;scrollbar-width:none}
 .moments a{flex:0 0 78%;max-width:320px;scroll-snap-align:start}}
 
-/* Questions fréquentes : conversation avec la boutique */
-.faq{background:linear-gradient(#fff,var(--blush));padding-block:88px}
-.faq-head h2{text-align:left;font-size:clamp(2rem,4vw,3.1rem);line-height:1.08;margin-bottom:14px}
-.faq-head p{color:#705560;max-width:34ch}
-.faq details{border-bottom:1px solid var(--line);padding-block:16px}.faq summary{font-weight:700;cursor:pointer}.faq details p{margin:10px 0}.faq details a{font-weight:700;color:var(--pink)}
-.faq.is-chat .faq-in{display:grid;grid-template-columns:1fr 1.15fr;grid-template-areas:"head chat" "asks chat";grid-template-rows:auto 1fr;column-gap:72px;row-gap:16px}
-.faq.is-chat .faq-head{grid-area:head}.faq.is-chat .faq-list{display:none}
-.asks{grid-area:asks;align-self:start;border-top:1px solid #c9a25e66}
-.asks button{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;padding:19px 2px;border:0;border-bottom:1px solid #c9a25e66;background:none;color:var(--plum);font:700 1.2rem/1.35 "Playfair Display",serif;text-align:left;cursor:pointer;transition:color .2s,padding .2s}
-.asks button::after{content:"";flex:none;width:9px;height:9px;border-radius:50%;border:1.5px solid #c9a25e}
-.asks button:hover{color:var(--pink);padding-left:8px}.asks button[aria-pressed=true]{color:var(--pink)}.asks button[aria-pressed=true]::after{background:var(--pink);border-color:var(--pink)}
-.chat{grid-area:chat;display:flex;flex-direction:column;height:500px;border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 1px 2px #3f0f2414,0 32px 64px -24px #3f0f2440}
-.chat-top{display:flex;align-items:center;gap:12px;padding:16px 22px;background:var(--plum);color:#fff;line-height:1.3;border-bottom:2px solid #c9a25e}
-.chat-top img{width:46px;height:46px;border-radius:50%}.chat-top b{display:block;font:700 1.1rem "Playfair Display",serif}.chat-top span{font-size:13px;color:#e9ced8}
-.chat-log{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:22px;background:#fffafb;overscroll-behavior:contain}
-.msg{max-width:82%;padding:12px 16px;border-radius:18px;animation:pop .25s ease-out;flex:none}
-.msg:first-child{margin-top:auto}
-.msg.me{align-self:flex-end;background:var(--pink);color:#fff;border-bottom-right-radius:5px}
-.msg.shop{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:5px}
-.msg.shop a{display:block;margin-top:10px;padding-top:9px;border-top:1px solid var(--line);color:var(--pink);font-weight:700}
-.typing{display:flex;gap:5px;padding:17px 16px}.typing i{width:7px;height:7px;border-radius:50%;background:#c99aaa;animation:dot .9s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
-.chat-send{margin:0 16px 16px;padding:13px;border-radius:99px;border:1px solid var(--line);text-align:center;font-weight:700;color:var(--plum)}.chat-send:hover{border-color:var(--pink);color:var(--pink)}
-@keyframes pop{from{opacity:0;transform:translateY(8px)}}@keyframes dot{40%{translate:0 -4px;background:var(--pink)}}
-
-@media(max-width:860px){.faq{padding-block:56px}
-.faq.is-chat .faq-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "chat" "asks";grid-template-rows:none}
-.chat{height:430px;border-radius:22px}.asks button{font-size:1.05rem;padding-block:15px}}
-@media(prefers-reduced-motion:reduce){.msg,.typing i{animation:none}.asks button{transition:none}}
+/* Questions fréquentes */
+.faq{padding-block:80px;background:#fff}
+.faq-in{max-width:720px}
+.faq-head h2{font-size:clamp(1.8rem,3.4vw,2.5rem);margin-bottom:32px}
+.faq details{background:var(--blush);border:1px solid transparent;border-radius:18px;margin-bottom:12px;transition:background .2s,border-color .2s}
+.faq details[open]{background:#fff;border-color:var(--line);box-shadow:0 16px 36px -24px #3f0f2459}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 22px;font-weight:700;color:var(--plum);cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--pink);font-size:20px;font-weight:400;line-height:1}
+.faq details[open] summary::after{content:"−";background:var(--pink);color:#fff}
+.faq details p{margin:0;padding:0 22px;color:#705560}
+.faq details a{display:inline-block;margin:10px 22px 20px;font-weight:700;color:var(--pink)}
+@media(max-width:860px){.faq{padding-block:48px}}
+@media(prefers-reduced-motion:reduce){.faq details{transition:none}}
 
 /* Fond coloré de la section « Nos produits » (accueil et boutique) ; les fiches restent blanches */
 section.wrap:has(>.grid[data-limit="8"]),section.wrap:has(>#filters){border-image:linear-gradient(160deg,#fdf0f4,#fff8fa 55%,#fde8ee) fill 0//0 100vw;clip-path:inset(0 -100vw)}
