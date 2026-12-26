@@ -283,3 +283,15 @@ dialog::backdrop{background:#3f0f2480}
 .card.more,.card.more:hover{background:var(--plum);border:1px solid var(--plum);color:#fff}
 .card.more h3{color:#fff}.card.more p{color:#e9ced8}
 .card.more span{background:#fff;color:var(--plum)}
+
+/* Bas de fiche compact */
+.card .info{padding:12px 14px 14px}
+.card .meta{line-height:1.4;margin:0}.card h3{margin-bottom:2px}
+.row-info{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;column-gap:8px;margin-bottom:10px}
+.row-info p{margin:0;font-size:14px}.row-info .stock{font-size:13px}
+.card .qty{height:38px}.card .qty button{width:28px}.card .buy .btn{padding-block:7px}
+@media(min-width:861px) and (max-width:979px){.card .qty{align-self:center;justify-content:center}}
+@media(max-width:860px){.card .info{padding:8px 8px 9px}.row-info{margin-bottom:8px}.row-info p,.row-info .stock{font-size:12px}
+.card .buy{flex-direction:row;gap:5px}.card .qty{height:36px;justify-content:center}.card .qty button{width:22px;font-size:16px}.card .qty output{min-width:18px;font-size:13px}
+.card .buy .btn{flex:1;min-width:0;padding:6px 2px;font-size:12px}.buy .long{display:none}}
+@media(max-width:359px){.card .buy{flex-direction:column}.card .qty{align-self:center}.card .buy .btn{flex:none}}

@@ -15,7 +15,7 @@ const stepper = (n, attr = '') => `<div class="qty" ${attr}><button type="button
 
 const stock = p => p.stock === false ? '<p class="stock out">Rupture de stock</p>' : '<p class="stock">En stock</p>';
 const off = p => p.stock === false ? ' disabled' : '';
-const card = p => `<article class="card"><a class="shot" href="${link(p)}"><img src="${esc(p.image)}" alt="${esc(p.nom)}">${p.nouveau ? '<span class="tag">Nouveau</span>' : ''}</a><div class="info"><p class="meta">${esc(p.cat)}</p><h3><a href="${link(p)}">${esc(p.nom)}</a></h3><p class="cost">${price(p)}</p>${stock(p)}<div class="buy">${stepper(1)}<button type="button" class="btn" data-add="${esc(p.id)}"${off(p)}>Ajouter au panier</button></div></div></article>`;
+const card = p => `<article class="card"><a class="shot" href="${link(p)}"><img src="${esc(p.image)}" alt="${esc(p.nom)}">${p.nouveau ? '<span class="tag">Nouveau</span>' : ''}</a><div class="info"><p class="meta">${esc(p.cat)}</p><h3><a href="${link(p)}">${esc(p.nom)}</a></h3><div class="row-info"><p class="cost">${price(p)}</p>${stock(p)}</div><div class="buy">${stepper(1)}<button type="button" class="btn" data-add="${esc(p.id)}"${off(p)} aria-label="Ajouter au panier : ${esc(p.nom)}">Ajouter<span class="long">&nbsp;au panier</span></button></div></div></article>`;
 const more = `<a class="card more" href="${WA}"><img src="images/cut-bonbons.png" alt=""><h3>Une autre envie ?</h3><p>Dites-nous ce que vous cherchez.</p><span>Écrire sur WhatsApp</span></a>`;
 
 function renderCart() {
