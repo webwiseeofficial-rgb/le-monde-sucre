@@ -159,3 +159,7 @@ section.wrap:has(>.grid[data-limit="8"]),section.wrap:has(>#filters){border-imag
 .head-call span{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--blush);color:var(--pink)}
 .head-call b{display:block;color:var(--plum);font-size:16px}.head-call small{display:block;color:#705560;font-size:13px}
 .head-cta{display:inline-block;background:var(--plum);border-color:var(--plum);border-radius:12px;padding:10px 20px;white-space:nowrap}.head-cta:hover{background:var(--pink);border-color:var(--pink)}}
+
+/* Menu légèrement décalé vers la droite (ordinateur) */
+@media(min-width:861px){nav{position:relative;left:24px}}
+@media(min-width:1240px){nav{left:52px}}
