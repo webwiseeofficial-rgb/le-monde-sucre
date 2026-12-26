@@ -50,3 +50,5 @@ if (mk) {
   };
   mk.onclick = () => chosen().forEach(i => { cart[i.value] = (cart[i.value] || 0) + 1; render(); if (!$('#cart').open) $('#cart').showModal(); });
 }
+
+$('#burger').onclick = () => $('#burger').setAttribute('aria-expanded', $('header nav').classList.toggle('show'));
