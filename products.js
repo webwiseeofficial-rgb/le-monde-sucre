@@ -3,8 +3,8 @@ const PRODUCTS = [
  { id:"bueno", nom:"Kinder Bueno", cat:"Chocolats", prix:0, image:"images/bueno.png" },
  { id:"prince", nom:"Biscuits Prince", cat:"Biscuits", prix:0, image:"images/prince.png" },
  { id:"pringles", nom:"Pringles", cat:"Chips", prix:0, image:"images/pringles.png" },
- { id:"bonbons", nom:"Bonbons gélifiés", cat:"Bonbons", prix:0, image:"images/bonbons.jpg" },
+ { id:"bonbons", nom:"Bonbons gélifiés", cat:"Bonbons", prix:0, image:"images/bonbons.png" },
  { id:"redbull", nom:"Red Bull", cat:"Boissons", prix:0, image:"images/redbull.png" },
- { id:"fini", nom:"Bonbons Fini", cat:"Bonbons", prix:0, image:"images/fini.jpg" },
+ { id:"fini", nom:"Bonbons Fini", cat:"Bonbons", prix:0, image:"images/fini.png" },
  { id:"jus", nom:"Jus de fruits", cat:"Boissons", prix:0, image:"images/jus.png" }
 ];

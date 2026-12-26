@@ -40,16 +40,6 @@ document.addEventListener('click', e => {
 });
 $('#open').onclick = () => $('#cart').showModal();
 render();
-const mk = $('#mkbox');
-if (mk) {
-  const chosen = () => [...document.querySelectorAll('.picks :checked')];
-  document.querySelector('.picks').onchange = () => {
-    const n = chosen().length;
-    mk.disabled = !n;
-    mk.textContent = n ? `Ajouter le coffret au panier (${n})` : 'Choisissez vos produits';
-  };
-  mk.onclick = () => chosen().forEach(i => { cart[i.value] = (cart[i.value] || 0) + 1; render(); if (!$('#cart').open) $('#cart').showModal(); });
-}
 
 $('#burger').onclick = () => $('#burger').setAttribute('aria-expanded', $('header nav').classList.toggle('show'));
 
