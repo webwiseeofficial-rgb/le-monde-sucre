@@ -33,7 +33,7 @@ function openProduct(p) {
 async function show(session) {
   $('#login').hidden = !!session; $('#app').hidden = !session;
   if (!session) return;
-  if (!ok(await db.rpc('is_admin'))) { await db.auth.signOut(); say('Ce compte n’est pas administrateur.'); return show(null); }
+  if (!ok(await db.rpc('is_admin'))) { await db.auth.signOut(); say(`${session.user.email} n’est pas encore administrateur (LISEZMOI, étape 4).`); return show(null); }
   tab('stats'); loadList(); loadContact();
 }
 function tab(id) {
