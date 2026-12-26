@@ -22,6 +22,11 @@ async function loadList() {
   $('#list').innerHTML = '<tr><th></th><th>Nom</th><th>Prix</th><th>Accueil</th><th></th></tr>' + products.map(p =>
     `<tr data-id="${esc(p.id)}"><td><img src="${esc(p.image)}" alt=""></td><td>${esc(p.nom)}<br><small>${esc(p.cat)}${p.variantes?.length ? `, ${p.variantes.length} goût(s)` : ''}${p.stock ? '' : ', rupture'}</small></td><td>${p.prix || 'Sur demande'}</td><td><input type="checkbox" data-home aria-label="Accueil" ${p.accueil ? 'checked' : ''}></td><td><button data-edit>Modifier</button> <button data-del>Supprimer</button></td></tr>`).join('');
 }
+async function loadCats() {
+  const list = ok(await db.from('categories').select('*').order('id'));
+  $('#f-prod').elements.cat.innerHTML = list.map(c => `<option>${esc(c.nom)}</option>`).join('');
+  $('#cat-list').innerHTML = list.map(c => `<tr><td>${esc(c.nom)}</td><td style="text-align:right"><button data-id="${c.id}" data-nom="${esc(c.nom)}">Supprimer</button></td></tr>`).join('');
+}
 async function loadContact() {
   const c = ok(await db.from('contacts').select('*').eq('id', 1).single());
   for (const el of $('#f-contact').elements) if (el.name) el.value = c[el.name] || '';
@@ -49,7 +54,7 @@ async function show(session) {
   $('#login').hidden = !!session; $('#app').hidden = !session;
   if (!session) return;
   if (!ok(await db.rpc('is_admin'))) { await db.auth.signOut(); say(`${session.user.email} n’est pas encore administrateur (LISEZMOI, étape 4).`); return show(null); }
-  tab('stats'); loadList(); loadContact();
+  tab('stats'); loadList(); loadCats(); loadContact();
 }
 function tab(id) {
   document.querySelectorAll('section').forEach(s => s.hidden = s.id !== id);
@@ -107,6 +112,18 @@ else {
     try { await saveProduct(e); }
     catch (err) { say('Erreur : ' + err.message); }
     finally { b.disabled = false; }
+  };
+  $('#f-cat').onsubmit = async e => {
+    e.preventDefault();
+    const nom = e.target.elements.nom.value.trim();
+    if (!nom || nom === 'Tout') return say('Choisissez un autre nom.');
+    ok(await db.from('categories').insert({ nom })); e.target.reset(); say('Catégorie ajoutée'); loadCats();
+  };
+  $('#cat-list').onclick = async e => {
+    const { id, nom } = e.target.dataset;
+    if (!id) return;
+    if (products.some(p => p.cat === nom)) return say('Des produits utilisent cette catégorie : changez-les d’abord.');
+    ok(await db.from('categories').delete().eq('id', id)); say('Catégorie supprimée'); loadCats();
   };
   $('#f-contact').onsubmit = async e => {
     e.preventDefault();

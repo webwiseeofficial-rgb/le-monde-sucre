@@ -8,6 +8,7 @@ const waLink = text => WA + '?text=' + encodeURIComponent(text);
 const TRASH = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
 
 let PRODUCTS = [];
+let CATS = ['Bonbons', 'Chocolats', 'Biscuits', 'Chips', 'Boissons', 'Fruits secs', 'Café'];
 let cart = {};
 try { cart = JSON.parse(localStorage.getItem('cart')) || {}; } catch {}
 
@@ -89,7 +90,7 @@ function start() {
   if (bar) {
     const show = () => {
       const c = decodeURIComponent(location.hash.slice(1)) || 'Tout';
-      const cats = [...new Set(['Tout', 'Bonbons', 'Chocolats', 'Biscuits', 'Chips', 'Boissons', 'Fruits secs', 'Café', ...PRODUCTS.map(p => p.cat)])];
+      const cats = [...new Set(['Tout', ...CATS, ...PRODUCTS.map(p => p.cat)])];
       bar.innerHTML = cats.map(x => `<a href="#${encodeURIComponent(x)}"${x === c ? ' aria-current="true"' : ''}>${esc(x)}</a>`).join('');
       // sur téléphone, la catégorie choisie reste visible
       const on = bar.querySelector('[aria-current]');
@@ -137,7 +138,9 @@ $('#burger').onclick = () => $('#burger').setAttribute('aria-expanded', $('heade
 document.addEventListener('click', e => { if (e.target.closest('a[href*="wa.me/"]')) track('whatsapp'); });
 
 const contacts = SB_URL ? sbGet('contacts?id=eq.1').then(r => r[0]).catch(() => null) : null;
-Promise.all([loadProducts(), contacts]).then(([list, c]) => {
+const cats = SB_URL ? sbGet('categories?select=nom&order=id').then(r => r.map(x => x.nom)).catch(() => null) : null;
+Promise.all([loadProducts(), contacts, cats]).then(([list, c, k]) => {
+  if (k) CATS = k;
   PRODUCTS = list;
   if (c) WA = 'https://wa.me/' + c.whatsapp;
   start();
