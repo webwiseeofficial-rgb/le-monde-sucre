@@ -88,3 +88,4 @@ header .wrap{flex-wrap:wrap;padding-top:10px;gap:6px}.brand{font-size:1.1rem}.he
 @media(min-width:861px){.hero .two>.arch{align-self:stretch;height:auto;min-height:540px}}
 .hero .arch{border-bottom:1px solid var(--line);border-radius:999px 999px 28px 28px;margin-bottom:28px}
 @media(min-width:861px){.hero .two>.arch{align-self:center;min-height:0;height:500px;margin-block:0 28px}.hero .two>div:first-child{padding-bottom:24px}}
+@media(min-width:861px){.hero .two>.arch{height:580px;align-self:start;align-items:center;padding-top:0;margin-block:0 32px}.hero .arch .stack{--h:460px}}
