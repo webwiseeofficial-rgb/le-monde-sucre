@@ -15,15 +15,25 @@ async function loadStats() {
 async function loadList() {
   products = ok(await db.from('products').select('*').order('created_at').order('id'));
   $('#list').innerHTML = '<tr><th></th><th>Nom</th><th>Prix</th><th>Accueil</th><th></th></tr>' + products.map(p =>
-    `<tr data-id="${esc(p.id)}"><td><img src="${esc(p.image)}" alt=""></td><td>${esc(p.nom)}<br><small>${esc(p.cat)}${p.stock ? '' : ', rupture'}</small></td><td>${p.prix || 'Sur demande'}</td><td><input type="checkbox" data-home aria-label="Accueil" ${p.accueil ? 'checked' : ''}></td><td><button data-edit>Modifier</button> <button data-del>Supprimer</button></td></tr>`).join('');
+    `<tr data-id="${esc(p.id)}"><td><img src="${esc(p.image)}" alt=""></td><td>${esc(p.nom)}<br><small>${esc(p.cat)}${p.variantes?.length ? `, ${p.variantes.length} goût(s)` : ''}${p.stock ? '' : ', rupture'}</small></td><td>${p.prix || 'Sur demande'}</td><td><input type="checkbox" data-home aria-label="Accueil" ${p.accueil ? 'checked' : ''}></td><td><button data-edit>Modifier</button> <button data-del>Supprimer</button></td></tr>`).join('');
 }
 async function loadContact() {
   const c = ok(await db.from('contacts').select('*').eq('id', 1).single());
   for (const el of $('#f-contact').elements) if (el.name) el.value = c[el.name] || '';
 }
+function goutRow(v = {}) {
+  $('#gouts').insertAdjacentHTML('beforeend', `<div class="gout"><img src="${esc(v.image || 'logo.jpg')}" alt="" data-old="${esc(v.image || '')}"><input type="text" value="${esc(v.nom || '')}" placeholder="Nom du goût" aria-label="Nom du goût" required><button type="button" aria-label="Retirer ce goût">✕</button><input type="file" accept="image/*" aria-label="Photo du goût" ${v.image ? '' : 'required'}></div>`);
+}
+async function upload(file) {
+  const path = crypto.randomUUID() + '.' + file.name.split('.').pop().toLowerCase();
+  ok(await db.storage.from('produits').upload(path, file));
+  return db.storage.from('produits').getPublicUrl(path).data.publicUrl;
+}
 function openProduct(p) {
   editing = p;
   const f = $('#f-prod'); f.reset();
+  $('#gouts').innerHTML = '';
+  (p?.variantes || []).forEach(goutRow);
   if (p) for (const el of f.elements) {
     if (el.type === 'checkbox') el.checked = p[el.name];
     else if (el.name && el.type !== 'file') el.value = p[el.name] ?? '';
@@ -54,6 +64,9 @@ else {
   document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => tab(b.dataset.tab));
   $('#days').onchange = loadStats;
   $('#add').onclick = () => openProduct(null);
+  $('#add-gout').onclick = () => goutRow();
+  $('#gouts').onclick = e => e.target.closest('button')?.parentElement.remove();
+  $('#gouts').onchange = e => { if (e.target.files?.[0]) e.target.parentElement.querySelector('img').src = URL.createObjectURL(e.target.files[0]); };
   $('#cancel').onclick = () => $('#dlg').close();
   $('#list').onclick = async e => {
     const id = e.target.closest('tr')?.dataset.id, p = products.find(x => x.id === id);
@@ -67,10 +80,17 @@ else {
     e.preventDefault();
     const f = e.target.elements, file = f.file.files[0];
     const row = { nom: f.nom.value.trim(), cat: f.cat.value, prix: +f.prix.value || 0, description: f.description.value.trim(), accueil: f.accueil.checked, stock: f.stock.checked, nouveau: f.nouveau.checked };
+    const rows = [...document.querySelectorAll('.gout')];
+    const noms = rows.map(r => r.querySelector('[type=text]').value.trim().replaceAll('|', '/'));
+    if (new Set(noms).size < noms.length || noms.includes('')) return say('Chaque goût doit avoir un nom différent.');
+    if (!file && !editing) return say('Ajoutez une photo.');
+    row.variantes = [];
+    for (const [i, r] of rows.entries()) {
+      const f2 = r.querySelector('[type=file]').files[0];
+      row.variantes.push({ nom: noms[i], image: f2 ? await upload(f2) : r.querySelector('img').dataset.old });
+    }
     if (file) {
-      const path = crypto.randomUUID() + '.' + file.name.split('.').pop().toLowerCase();
-      ok(await db.storage.from('produits').upload(path, file));
-      row.image = db.storage.from('produits').getPublicUrl(path).data.publicUrl;
+      row.image = await upload(file);
     } else if (!editing) return say('Ajoutez une photo.');
     ok(await (editing ? db.from('products').update(row).eq('id', editing.id) : db.from('products').insert(row)));
     $('#dlg').close(); say('Enregistré'); loadList();

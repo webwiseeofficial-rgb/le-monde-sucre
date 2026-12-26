@@ -60,3 +60,5 @@ insert into products (id,nom,cat,image,description,nouveau,accueil) values
 ('redbull','Red Bull','Boissons','images/q-redbull.jpg','Boisson énergisante en canette.',false,true),
 ('fini','Fini Mûres et Framboises','Bonbons','images/q-fini.jpg','Bonbons Fini à la mûre et à la framboise, en sachet refermable.',false,true),
 ('jus','Pressade Multifruits 1,5 L','Boissons','images/q-jus.jpg','Jus multifruits sans sucres ajoutés, en brique de 1,5 L.',false,true);
+
+alter table products add column if not exists variantes jsonb not null default '[]';

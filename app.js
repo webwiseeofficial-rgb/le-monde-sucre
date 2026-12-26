@@ -15,15 +15,23 @@ const stepper = (n, attr = '') => `<div class="qty" ${attr}><button type="button
 
 const stock = p => p.stock === false ? '<p class="stock out">Rupture de stock</p>' : '<p class="stock">En stock</p>';
 const off = p => p.stock === false ? ' disabled' : '';
-const card = p => `<article class="card"><a class="shot" href="${link(p)}"><img src="${esc(p.image)}" alt="${esc(p.nom)}">${p.nouveau ? '<span class="tag">Nouveau</span>' : ''}</a><div class="info"><p class="meta">${esc(p.cat)}</p><h3><a href="${link(p)}">${esc(p.nom)}</a></h3><div class="row-info"><p class="cost">${price(p)}</p>${stock(p)}</div><div class="buy">${stepper(1)}<button type="button" class="btn" data-add="${esc(p.id)}"${off(p)} aria-label="Ajouter au panier : ${esc(p.nom)}">Ajouter<span class="long">&nbsp;au panier</span></button></div></div></article>`;
+const gouts = p => p.variantes || [];
+const card = p => `<article class="card"><a class="shot" href="${link(p)}"><img src="${esc(p.image)}" alt="${esc(p.nom)}">${p.nouveau ? '<span class="tag">Nouveau</span>' : ''}</a><div class="info"><p class="meta">${esc(p.cat)}</p><h3><a href="${link(p)}">${esc(p.nom)}</a></h3><div class="row-info"><p class="cost">${price(p)}</p>${stock(p)}</div><div class="buy">${gouts(p).length ? `<a class="btn" href="${link(p)}">Choisir un goût</a>` : `${stepper(1)}<button type="button" class="btn" data-add="${esc(p.id)}"${off(p)} aria-label="Ajouter au panier : ${esc(p.nom)}">Ajouter<span class="long">&nbsp;au panier</span></button>`}</div></div></article>`;
 const more = `<a class="card more" href="${WA}"><img src="images/cut-bonbons.png" alt=""><h3>Une autre envie ?</h3><p>Dites-nous ce que vous cherchez.</p><span>Écrire sur WhatsApp</span></a>`;
 
 function renderCart() {
-  const items = PRODUCTS.filter(p => cart[p.id] > 0);
+  // clé du panier : "id" ou "id|goût"
+  const items = Object.keys(cart).filter(k => cart[k] > 0).map(k => {
+    const [id, ...rest] = k.split('|'), g = rest.join('|');
+    const p = PRODUCTS.find(x => x.id === id);
+    const v = p && gouts(p).find(x => x.nom === g);
+    if (!p || (gouts(p).length ? !v : g)) return null;
+    return { id: k, lien: link(p), prix: p.prix, nom: g ? `${p.nom} (${g})` : p.nom, image: v ? v.image : p.image };
+  }).filter(Boolean);
   const count = items.reduce((n, p) => n + cart[p.id], 0);
   $('#count').textContent = count;
   $('#cart-count').textContent = count ? `${count} article${count > 1 ? 's' : ''}` : '';
-  $('#lines').innerHTML = items.map(p => `<li><a class="thumb" href="${link(p)}"><img src="${esc(p.image)}" alt=""></a><div><b>${esc(p.nom)}</b><small>${price(p)}</small>${stepper(cart[p.id], `data-line="${esc(p.id)}"`)}</div><button type="button" class="del" data-del="${esc(p.id)}" aria-label="Supprimer ${esc(p.nom)}">${TRASH}</button></li>`).join('')
+  $('#lines').innerHTML = items.map(p => `<li><a class="thumb" href="${p.lien}"><img src="${esc(p.image)}" alt=""></a><div><b>${esc(p.nom)}</b><small>${price(p)}</small>${stepper(cart[p.id], `data-line="${esc(p.id)}"`)}</div><button type="button" class="del" data-del="${esc(p.id)}" aria-label="Supprimer ${esc(p.nom)}">${TRASH}</button></li>`).join('')
     || '<li class="empty"><img src="images/cut-bonbons.png" alt=""><p>Votre panier est vide.</p><a class="btn" href="boutique">Voir les produits</a></li>';
   const total = items.reduce((n, p) => n + (p.prix || 0) * cart[p.id], 0);
   const unpriced = items.some(p => !p.prix);
@@ -53,6 +61,19 @@ function renderProduct(box) {
     <a class="btn direct" id="direct" href="${waLink(`Bonjour, je souhaite commander :\n- 1 x ${p.nom}`)}" data-name="${esc(p.nom)}">Commander sur WhatsApp</a>
     <ul class="assure"><li><b>Commande par WhatsApp</b>Votre liste part en un message.</li><li><b>Disponibilité confirmée</b>Nous vérifions avant toute commande.</li><li><b>Prix et remise</b>Nous les validons ensemble.</li></ul>
   </div>`;
+  if (gouts(p).length) {
+    box.querySelector('.buy').insertAdjacentHTML('beforebegin', `<fieldset class="gouts"><legend>Choisissez votre goût</legend>${gouts(p).map((v, i) => `<label><input type="radio" name="gout" value="${i}"><img src="${esc(v.image)}" alt="">${esc(v.nom)}</label>`).join('')}</fieldset>`);
+    const choose = i => {
+      const v = gouts(p)[i], nom = `${p.nom} (${v.nom})`, n = box.querySelector('.buy output').textContent;
+      box.querySelector('.photo img').src = v.image;
+      box.querySelector('[data-add]').dataset.add = p.id + '|' + v.nom;
+      $('#direct').dataset.name = nom;
+      $('#direct').href = waLink(`Bonjour, je souhaite commander :\n- ${n} x ${nom}`);
+    };
+    box.querySelector('.gouts').onchange = e => choose(+e.target.value);
+    box.querySelector('[name=gout]').checked = true;
+    choose(0);
+  }
   return p;
 }
 
@@ -104,7 +125,7 @@ document.addEventListener('click', e => {
     cart[t.dataset.add] = Math.min(99, (cart[t.dataset.add] || 0) + +out.textContent);
     renderCart();
     $('#cart').showModal();
-    track('panier', t.dataset.add);
+    track('panier', t.dataset.add.split('|')[0]);
   }
   if (t.dataset.del) { delete cart[t.dataset.del]; renderCart(); }
 });
