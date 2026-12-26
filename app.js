@@ -82,7 +82,7 @@ function start() {
   const current = box && renderProduct(box);
 
   document.querySelectorAll('.grid[data-limit]').forEach(g => {
-    g.innerHTML = PRODUCTS.filter(p => p !== current && (g.dataset.limit !== '8' || p.accueil !== false)).slice(0, +g.dataset.limit).map(card).join('') + (g.dataset.limit === '8' ? more : '');
+    g.innerHTML = PRODUCTS.filter(p => p !== current && (g.dataset.limit !== '8' || p.accueil !== false)).slice(0, g.dataset.limit === '8' ? undefined : +g.dataset.limit).map(card).join('') + (g.dataset.limit === '8' ? more : '');
   });
 
   const bar = $('#filters');
