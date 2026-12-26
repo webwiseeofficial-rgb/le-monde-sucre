@@ -70,3 +70,17 @@ header .wrap{flex-wrap:wrap;padding-top:10px;gap:6px}.brand{font-size:1.1rem}.he
 #count{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:10px;background:var(--pink);color:#fff;font:700 11px/20px "DM Sans",sans-serif;text-align:center}
 #burger{display:none}
 @media(max-width:860px){#burger{display:grid}header .wrap{flex-wrap:nowrap;padding-top:0}nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 14px 24px #3f0f241f;padding:4px 20px 12px}nav.show{display:flex}nav a{padding-block:13px}nav a+a{border-top:1px solid var(--line)}}
+.hero{background:linear-gradient(160deg,#fdf0f4,#fff 55%,#fde8ee)}
+.hero .wrap{padding-block:40px 0;align-items:end}.hero .two>div:first-child{align-self:center;padding-bottom:40px}
+.kicker{display:flex;align-items:center;gap:8px;font:700 1.6rem "Caveat",cursive;color:var(--pink);margin-bottom:12px}.kicker img{width:34px;height:34px;border-radius:50%;border:1px solid var(--line)}.kicker span{margin-left:6px}
+.hero h1{font:700 clamp(2.7rem,6.4vw,5.2rem)/1.02 "DM Sans",sans-serif;letter-spacing:-.035em;color:var(--plum);margin-bottom:12px}
+.hero h2{font:700 clamp(1.3rem,2.4vw,1.9rem)/1.25 "DM Sans",sans-serif;color:var(--pink);text-align:left;margin-bottom:16px}
+.hero p{color:#705560}
+.ticks{display:flex;flex-wrap:wrap;gap:8px 24px;font-weight:700;color:var(--plum);margin-bottom:28px}.ticks li::before{content:"✓";color:var(--pink);margin-right:8px}
+.btn.white{background:#fff;border-color:var(--line);color:var(--plum)}
+.sign{display:flex;align-items:center;gap:12px;margin-top:28px;line-height:1.35}.sign img{width:52px;height:52px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}.sign b,.sign span{display:block}.sign span{color:#705560;font-size:14px}
+.arch{justify-self:center;width:min(440px,100%);height:580px;display:flex;align-items:center;border-radius:999px 999px 0 0;border:1px solid var(--line);border-bottom:0;background:linear-gradient(#fbdde6,#fff6f8);box-shadow:inset 0 0 0 14px #ffffff80;padding:0 14px;overflow:hidden}
+.arch .stack{--h:460px}.arch .stack::before{background:radial-gradient(circle,#fff,transparent 70%)}
+.arch .h-boissons{height:86%;top:0}.arch .h-chocolats{width:50%;bottom:0}.arch .h-biscuits{width:56%;right:2%;bottom:0}
+.wa{position:fixed;right:18px;bottom:18px;z-index:6;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#25a855;color:#fff;box-shadow:0 8px 20px #0003}
+@media(max-width:860px){.hero .two>div:first-child{padding-bottom:0}.kicker{font-size:1.35rem}.arch{height:430px}.arch .stack{--h:320px}}
