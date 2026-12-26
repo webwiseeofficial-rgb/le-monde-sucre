@@ -161,6 +161,6 @@ section.wrap:has(>.grid[data-limit="8"]),section.wrap:has(>#filters){border-imag
 #filters .btn.ghost{background:#fff}
 
 /* Barre du haut */
-.topbar{background:#000}.top-links{display:flex;gap:28px}
+.topbar{background:var(--plum)}.top-links{display:flex;gap:28px}
 @media(max-width:860px){.top-mail{display:none}}
 .top-long{display:none}@media(min-width:861px){.top-short{display:none}.top-long{display:inline}}
