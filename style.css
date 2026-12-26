@@ -26,7 +26,7 @@ nav{display:flex;gap:32px;font-weight:500}nav a[aria-current],nav a:hover{color:
 
 .band{background:var(--plum);color:#fff;padding-block:64px}.band h2{text-align:left;margin-bottom:12px}
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.trio img{aspect-ratio:3/4;object-fit:cover;border-radius:14px;width:100%}
-#filters{justify-content:center;margin-bottom:32px}#filters .btn{padding:7px 18px;border-width:1px}
+
 section h1{text-align:center}.two h1{text-align:left}
 
 
@@ -143,7 +143,7 @@ footer .map{width:240px}footer .about p{display:block}
 /* Fond coloré de la section « Nos produits » (accueil et boutique) ; les fiches restent blanches */
 section.wrap:has(>.grid[data-limit="8"]),section.wrap:has(>#filters){border-image:linear-gradient(160deg,#fdf0f4,#fff8fa 55%,#fde8ee) fill 0//0 100vw;clip-path:inset(0 -100vw)}
 
-#filters .btn.ghost{background:#fff}
+
 
 /* Barre du haut */
 .topbar{background:var(--plum)}.top-links{display:flex;gap:28px}
@@ -299,3 +299,10 @@ dialog::backdrop{background:#3f0f2480}
 /* Photos produits sur fond blanc */
 .card .shot img{padding:14px;filter:none}.photo img{padding:6%;filter:none}#lines .thumb{padding:4px}
 @media(max-width:860px){.card .shot img{padding:7px}}
+
+/* Filtres par catégorie (page Produits) */
+nav#filters{position:relative;left:0;top:auto;display:flex;flex-direction:row;justify-content:safe center;gap:32px;margin:0 0 32px;padding:0;background:none;border:0;border-bottom:1px solid var(--line);box-shadow:none;overflow-x:auto;scrollbar-width:none;font-weight:500}
+nav#filters a,nav#filters a+a{flex:none;padding:10px 0;border:0;border-bottom:2px solid transparent;color:#705560;font-size:15px;white-space:nowrap}
+nav#filters a:hover{color:var(--plum)}
+nav#filters a[aria-current]{color:var(--plum);border-bottom-color:var(--plum);font-weight:700}
+@media(max-width:860px){nav#filters{gap:22px;margin-bottom:22px}nav#filters a,nav#filters a+a{font-size:14px}}

@@ -69,7 +69,10 @@ function start() {
     const show = () => {
       const c = decodeURIComponent(location.hash.slice(1)) || 'Tout';
       const cats = [...new Set(['Tout', 'Bonbons', 'Chocolats', 'Biscuits', 'Chips', 'Boissons', 'Fruits secs', 'Café', ...PRODUCTS.map(p => p.cat)])];
-      bar.innerHTML = cats.map(x => `<a class="btn${x === c ? '' : ' ghost'}" href="#${encodeURIComponent(x)}">${esc(x)}</a>`).join('');
+      bar.innerHTML = cats.map(x => `<a href="#${encodeURIComponent(x)}"${x === c ? ' aria-current="true"' : ''}>${esc(x)}</a>`).join('');
+      // sur téléphone, la catégorie choisie reste visible
+      const on = bar.querySelector('[aria-current]');
+      if (on) bar.scrollLeft = on.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2;
       $('.grid').innerHTML = PRODUCTS.filter(p => c === 'Tout' || p.cat === c).map(card).join('') || '<p>Bientôt disponible.</p>';
     };
     addEventListener('hashchange', show);
